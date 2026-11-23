@@ -1,0 +1,374 @@
+tux-dlm (1.0.0) unstable; urgency=medium
+
+  * Mark the first stable release of Tuxedo Download Manager.
+  * Bring browser downloads, torrents, and media downloads together in one app.
+  * Improve torrent file selection, progress reporting, and resume behavior.
+  * Add a Firefox connector, system theme support, and tray controls.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 21:10:00 -0500
+
+tux-dlm (0.1.58) unstable; urgency=medium
+
+  * Organize dialogs, shared formatting, and torrent helpers by responsibility.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:51:00 -0500
+
+tux-dlm (0.1.57) unstable; urgency=medium
+
+  * Add Breeze toolbar icons for common download actions.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:32:00 -0500
+
+tux-dlm (0.1.56) unstable; urgency=medium
+
+  * Save media downloads in Matroska format instead of WebM.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:29:00 -0500
+
+tux-dlm (0.1.55) unstable; urgency=medium
+
+  * Enable an available JavaScript runtime for YouTube media downloads.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 18:20:00 -0500
+
+tux-dlm (0.1.54) unstable; urgency=medium
+
+  * Add log access and populate the media URL from Firefox's active tab.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 18:00:00 -0500
+
+tux-dlm (0.1.53) unstable; urgency=medium
+
+  * Apply consistent app colors based on the system theme choice.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:30:00 -0500
+
+tux-dlm (0.1.52) unstable; urgency=medium
+
+  * Reset inherited widget palettes when the system theme changes.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:15:00 -0500
+
+tux-dlm (0.1.51) unstable; urgency=medium
+
+  * Center the bow-tie knot with its wings in the application icon.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 17:00:00 -0500
+
+tux-dlm (0.1.50) unstable; urgency=medium
+
+  * Refresh the system theme after desktop color-scheme changes and update the application icon.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 16:35:00 -0500
+
+tux-dlm (0.1.49) unstable; urgency=medium
+
+  * Refine the tray icon bow tie and ensure Quit exits while minimized to the tray.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 16:20:00 -0500
+
+tux-dlm (0.1.48) unstable; urgency=medium
+
+  * Keep the tray icon matched to the system theme and give it a simpler download-arrow design.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 16:00:00 -0500
+
+tux-dlm (0.1.47) unstable; urgency=medium
+
+  * Fix startup when loading the tray icon.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 12:20:00 -0500
+
+tux-dlm (0.1.46) unstable; urgency=medium
+
+  * Fix startup when choosing the system tray icon.
+
+ -- AJ <aj@example.invalid>  Sun, 22 Nov 2026 12:00:00 -0500
+
+tux-dlm (0.1.45) unstable; urgency=medium
+
+  * Let browser downloads fall back if Tux DLM does not start.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 23:00:00 -0500
+
+tux-dlm (0.1.44) unstable; urgency=medium
+
+  * Show the full Tuxedo Download Manager name throughout the app.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 22:30:00 -0500
+
+tux-dlm (0.1.43) unstable; urgency=medium
+
+  * Hide the tray icon when closing to the tray is disabled.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 22:00:00 -0500
+
+tux-dlm (0.1.42) unstable; urgency=medium
+
+  * Add light and dark monochrome icons for the system tray.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 21:30:00 -0500
+
+tux-dlm (0.1.41) unstable; urgency=medium
+
+  * Rename the application to Tux DLM and add its tuxedo download icon.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 21:00:00 -0500
+
+aj-dlm (0.1.40) unstable; urgency=medium
+
+  * Add file menu options for URLs and torrent files.
+  * Add an option to keep aj-dlm available in the system tray.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 20:30:00 -0500
+
+aj-dlm (0.1.39) unstable; urgency=medium
+
+  * Start selected torrent files after calculating their progress.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 20:00:00 -0500
+
+aj-dlm (0.1.38) unstable; urgency=medium
+
+  * Report errors while restarting selected torrent files.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:45:00 -0500
+
+aj-dlm (0.1.37) unstable; urgency=medium
+
+  * Show the installed application version in Preferences.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:30:00 -0500
+
+aj-dlm (0.1.36) unstable; urgency=medium
+
+  * Show why selected torrent files fail to start.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:15:00 -0500
+
+aj-dlm (0.1.35) unstable; urgency=medium
+
+  * Replace completed metadata probes with the selected torrent files.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:00:00 -0500
+
+aj-dlm (0.1.34) unstable; urgency=medium
+
+  * Recover selected torrent files when the chooser state gets stuck.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 18:45:00 -0500
+
+aj-dlm (0.1.33) unstable; urgency=medium
+
+  * Start the selected torrent files after the chooser closes.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 18:30:00 -0500
+
+aj-dlm (0.1.32) unstable; urgency=medium
+
+  * Close the torrent chooser before updating the download list.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 18:00:00 -0500
+
+aj-dlm (0.1.31) unstable; urgency=medium
+
+  * Keep saved torrent metadata until selected payload files start.
+  * Recover torrents that stopped after fetching metadata only.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 17:00:00 -0500
+
+aj-dlm (0.1.30) unstable; urgency=medium
+
+  * Queue selected torrent files immediately after the chooser closes.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 16:30:00 -0500
+
+aj-dlm (0.1.29) unstable; urgency=medium
+
+  * Close the torrent chooser before applying selected files.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 16:00:00 -0500
+
+aj-dlm (0.1.28) unstable; urgency=medium
+
+  * Apply torrent file selections directly from the Start button.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 15:30:00 -0500
+
+aj-dlm (0.1.27) unstable; urgency=medium
+
+  * Start torrent file selection directly from the chooser's accepted signal.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 15:00:00 -0500
+
+aj-dlm (0.1.26) unstable; urgency=medium
+
+  * Preserve selected rows when changing the current row from a context menu.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 14:30:00 -0500
+
+aj-dlm (0.1.25) unstable; urgency=medium
+
+  * Preserve multi-row selections when opening the right-click menu.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 14:00:00 -0500
+
+aj-dlm (0.1.24) unstable; urgency=medium
+
+  * Keep right-click actions scoped to the clicked row or selected group.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 13:45:00 -0500
+
+aj-dlm (0.1.23) unstable; urgency=medium
+
+  * Support selecting and controlling multiple downloads at once.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 13:30:00 -0500
+
+aj-dlm (0.1.22) unstable; urgency=medium
+
+  * Queue browser download prompts until the current dialog closes.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 13:00:00 -0500
+
+aj-dlm (0.1.21) unstable; urgency=medium
+
+  * Keep torrent selection errors visible instead of returning to the file prompt.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 12:30:00 -0500
+
+aj-dlm (0.1.20) unstable; urgency=medium
+
+  * Add live per-file progress bars to torrent file selection.
+  * Allow selected torrent files to download one at a time.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 12:00:00 -0500
+
+aj-dlm (0.1.19) unstable; urgency=medium
+
+  * Reconnect Aria2's local service and let Resume retry missing torrent tasks.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 23:00:00 -0500
+
+aj-dlm (0.1.18) unstable; urgency=medium
+
+  * Hand direct browser file links to aj-dlm before Firefox starts downloading them.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 22:30:00 -0500
+
+aj-dlm (0.1.17) unstable; urgency=medium
+
+  * Recheck torrent pieces when restoring downloads without Aria2 sidecar files.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 22:00:00 -0500
+
+aj-dlm (0.1.16) unstable; urgency=medium
+
+  * Remove Aria2 torrent resume snapshots after file-selection restarts and shutdown.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 21:30:00 -0500
+
+aj-dlm (0.1.15) unstable; urgency=medium
+
+  * Keep torrent metainfo cached privately for live file selection and restart recovery.
+  * Show Aria2's error details in the download tooltip.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 21:00:00 -0500
+
+aj-dlm (0.1.14) unstable; urgency=medium
+
+  * Keep torrent metadata and upload sidecars out of Downloads.
+  * Clean root-level torrent resume files and incomplete unselected fragments on removal.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 20:30:00 -0500
+
+aj-dlm (0.1.13) unstable; urgency=medium
+
+  * Keep magnet metadata probe files out of Downloads.
+  * Remove temporary torrent files and resume sidecars when removing a task.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 20:00:00 -0500
+
+aj-dlm (0.1.12) unstable; urgency=medium
+
+  * Remove temporary torrent metadata files after caching the torrent file list.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:30:00 -0500
+
+aj-dlm (0.1.11) unstable; urgency=medium
+
+  * Avoid reserving full space for neighboring unselected torrent files.
+  * Show when neighboring file pieces are shared with selected downloads.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 19:00:00 -0500
+
+aj-dlm (0.1.10) unstable; urgency=medium
+
+  * Update torrent file selection on the active task while keeping progress.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 18:00:00 -0500
+
+aj-dlm (0.1.9) unstable; urgency=medium
+
+  * Read the saved torrent metadata file to populate the file chooser.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 17:00:00 -0500
+
+aj-dlm (0.1.8) unstable; urgency=medium
+
+  * Start aj-dlm automatically for Firefox downloads.
+  * Wait for real torrent metadata before asking which files to download.
+  * Let users show or hide table columns from the header menu.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 16:00:00 -0500
+
+aj-dlm (0.1.7) unstable; urgency=medium
+
+  * Start aj-dlm automatically for Firefox downloads.
+  * Wait for real torrent metadata before asking which files to download.
+  * Let users show or hide table columns from the header menu.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 15:00:00 -0500
+
+aj-dlm (0.1.6) unstable; urgency=medium
+
+  * Show the running application version in Preferences Help.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 14:00:00 -0500
+
+aj-dlm (0.1.5) unstable; urgency=medium
+
+  * Notify when downloads finish.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 13:00:00 -0500
+
+aj-dlm (0.1.4) unstable; urgency=medium
+
+  * Show download percentages inside progress bars.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 12:00:00 -0500
+
+aj-dlm (0.1.3) unstable; urgency=medium
+
+  * Add an option to delete download files when removing a list entry.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 10:00:00 -0500
+
+aj-dlm (0.1.2) unstable; urgency=medium
+
+  * Inspect torrent file lists and download only chosen files.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 08:00:00 -0500
+
+aj-dlm (0.1.1) unstable; urgency=medium
+
+  * Track torrent child downloads and their file progress.
+  * Route clicked magnet links from Firefox into aj-dlm.
+
+ -- AJ <aj@example.invalid>  Wed, 18 Nov 2026 00:00:00 -0500
+
+aj-dlm (0.1.0) unstable; urgency=medium
+
+  * Initial development release.
+
+ -- AJ <aj@example.invalid>  Tue, 17 Nov 2026 00:00:00 -0500

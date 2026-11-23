@@ -1,0 +1,9 @@
+{
+  "name": "org.tuxdlm.native_host",
+  "description": "Open Tuxedo Download Manager for Firefox downloads",
+  "path": "/usr/lib/tux-dlm/tux-dlm-native-host",
+  "type": "stdio",
+  "allowed_extensions": [
+    "aj-dlm-connector@local"
+  ]
+}

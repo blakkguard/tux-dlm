@@ -1,0 +1,60 @@
+"""Dialog for entering a direct download URL and destination."""
+
+from PyQt6.QtWidgets import (
+    QDialog, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+    QPushButton, QVBoxLayout,
+)
+
+
+class AddDownloadDialog(QDialog):
+    """Collect a direct download URL, optional filename, and folder."""
+
+    def __init__(self, download_dir: str, url: str = "", filename: str = "", parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Add download")
+        self.setMinimumWidth(520)
+        self.url = QLineEdit(url)
+        self.url.setPlaceholderText("https://example.com/file.zip or magnet:…")
+        self.filename = QLineEdit(filename)
+        self.directory = QLineEdit(download_dir)
+        browse = QPushButton("Browse…")
+        browse.clicked.connect(self._browse)
+        folder_row = QHBoxLayout()
+        folder_row.addWidget(self.directory, 1)
+        folder_row.addWidget(browse)
+        form = QFormLayout()
+        form.addRow("URL", self.url)
+        form.addRow("Save as", self.filename)
+        form.addRow("Folder", folder_row)
+        self.error = QLabel()
+        self.error.setStyleSheet("color: #c01c28")
+        add = QPushButton("Download")
+        add.setDefault(True)
+        add.clicked.connect(self._accept_if_valid)
+        cancel = QPushButton("Cancel")
+        cancel.clicked.connect(self.reject)
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        buttons.addWidget(cancel)
+        buttons.addWidget(add)
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addWidget(self.error)
+        layout.addLayout(buttons)
+
+    def _browse(self) -> None:
+        path = QFileDialog.getExistingDirectory(self, "Choose download folder", self.directory.text())
+        if path:
+            self.directory.setText(path)
+
+    def _accept_if_valid(self) -> None:
+        if not self.url.text().strip():
+            self.error.setText("Enter a download URL.")
+            return
+        if not self.directory.text().strip():
+            self.error.setText("Choose a download folder.")
+            return
+        self.accept()
+
+    def values(self) -> tuple[str, str, str]:
+        return self.url.text().strip(), self.filename.text().strip(), self.directory.text().strip()

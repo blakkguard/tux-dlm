@@ -1,0 +1,16 @@
+Source: tux-dlm
+Section: net
+Priority: optional
+Maintainer: AJ <aj@example.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: tux-dlm
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-pyqt6, aria2, yt-dlp (>= 2025.11.12), nodejs, ffmpeg, desktop-file-utils, libnotify-bin
+Conflicts: aj-dlm
+Replaces: aj-dlm
+Description: focused desktop download manager
+ Tuxedo Download Manager is a single-window download manager for Linux. It uses Aria2 for
+ HTTP, HTTPS, FTP, magnet, and torrent downloads and yt-dlp for media pages.

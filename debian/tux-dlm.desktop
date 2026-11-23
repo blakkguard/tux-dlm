@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Tuxedo Download Manager
+GenericName=Download Manager
+Comment=Download files and media with Aria2
+Exec=tux-dlm %u
+Icon=tux-dlm
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;x-scheme-handler/magnet;
+Keywords=download;manager;aria2;torrent;media;
+StartupNotify=true

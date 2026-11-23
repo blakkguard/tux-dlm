@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+debian/.debhelper/
+debian/tmp/
+debian/tux-dlm/
+debian/files
+debian/*.debhelper
+debian/*.substvars
+*.egg-info/

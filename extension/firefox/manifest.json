@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Tuxedo Download Manager Connector",
+  "version": "0.1.12",
+  "description": "Send browser downloads to Tuxedo Download Manager and start it when needed.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aj-dlm-connector@local",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "browsingActivity",
+          "websiteActivity",
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "downloads",
+    "cookies",
+    "menus",
+    "storage",
+    "tabs",
+    "windows",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Tuxedo Download Manager",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	python3 -c 'import ast, pathlib; [ast.parse(path.read_text(), filename=str(path)) for path in pathlib.Path("src/aj_dlm").rglob("*.py")]'
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -d debian/tmp/usr/lib/tux-dlm
+	cp -a src/aj_dlm debian/tmp/usr/lib/tux-dlm/
+	install -m 755 native/tux-dlm-native-host.py debian/tmp/usr/lib/tux-dlm/tux-dlm-native-host
+	install -d debian/tmp/usr/lib/mozilla/native-messaging-hosts
+	install -m 644 native/org.tuxdlm.native_host.json debian/tmp/usr/lib/mozilla/native-messaging-hosts/org.tuxdlm.native_host.json
+	install -d debian/tmp/usr/bin debian/tmp/usr/share/applications debian/tmp/usr/share/tux-dlm/extension
+	printf '#!/bin/sh\nPYTHONPATH=/usr/lib/tux-dlm exec /usr/bin/python3 -m aj_dlm "$$@"\n' > debian/tmp/usr/bin/tux-dlm
+	chmod 755 debian/tmp/usr/bin/tux-dlm
+	install -m 644 debian/tux-dlm.desktop debian/tmp/usr/share/applications/tux-dlm.desktop
+	cp -a extension/firefox debian/tmp/usr/share/tux-dlm/extension/
+	install -d debian/tmp/usr/share/icons/hicolor/scalable/apps
+	install -m 644 assets/tux-dlm.svg debian/tmp/usr/share/icons/hicolor/scalable/apps/tux-dlm.svg
+	install -d debian/tmp/usr/share/tux-dlm/icons
+	install -m 644 assets/tux-dlm-tray-light.svg assets/tux-dlm-tray-dark.svg debian/tmp/usr/share/tux-dlm/icons/

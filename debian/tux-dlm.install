@@ -1,0 +1,7 @@
+usr/lib/tux-dlm usr/lib/
+usr/bin/tux-dlm usr/bin/
+usr/lib/mozilla/native-messaging-hosts/org.tuxdlm.native_host.json usr/lib/mozilla/native-messaging-hosts/
+usr/share/applications/tux-dlm.desktop usr/share/applications/
+usr/share/tux-dlm/extension/firefox usr/share/tux-dlm/extension/
+usr/share/icons/hicolor/scalable/apps/tux-dlm.svg usr/share/icons/hicolor/scalable/apps/
+usr/share/tux-dlm/icons usr/share/tux-dlm/
