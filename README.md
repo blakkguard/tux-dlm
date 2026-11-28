@@ -34,15 +34,19 @@ Replace `<version>` with the version in the package filename. The installed comm
 
 ## Firefox connector
 
-The source extension is in `extension/firefox/`. Build an XPI with:
+Install **Tuxedo Download Manager Connector** from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tux-download-manager-connector/). The Debian package installs the native messaging host that lets Firefox start and communicate with Tux-DLM.
+
+The connector sends selected download URLs and referrers, and may pass cookies for the requested URL, to the local Tux-DLM app so it can handle browser downloads. It does not send these to a Tux-DLM server.
+
+### Extension development
+
+The source extension is in `extension/firefox/`. To build an XPI for development or testing:
 
 ```sh
 ./build-firefox-extension.sh
 ```
 
-The script requires `zip` and writes the XPI to `dist/`. For development, load the `extension/firefox/` directory temporarily from `about:debugging` in Firefox. The Debian package installs the extension files and native messaging host needed to start the app from Firefox.
-
-The connector sends selected download URLs and referrers, and may pass cookies for the requested URL, to the local Tux-DLM app so it can handle browser downloads. It does not send these to a Tux-DLM server. The XPI must be signed by Mozilla before normal Firefox installation; see the [AMO developer hub](https://addons.mozilla.org/developers/).
+The script requires `zip` and writes the XPI to `dist/`. For temporary development testing, load the `extension/firefox/` directory from `about:debugging` in Firefox.
 
 ## Preferences and logs
 
