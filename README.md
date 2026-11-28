@@ -1,3 +1,5 @@
+This app was created with Codex under the direction of Blakkguard.
+
 # Tuxedo Download Manager
 
 Tuxedo Download Manager (`tux-dlm`) is a Linux download manager built with PyQt6 and Aria2. It brings regular downloads, torrents, and media downloads into one queue, with progress and controls in a single window.
