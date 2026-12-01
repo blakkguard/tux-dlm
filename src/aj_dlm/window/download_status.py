@@ -8,7 +8,7 @@ import time
 from typing import Any
 
 from PyQt6.QtCore import QTimer, Qt
-from PyQt6.QtWidgets import QApplication, QProgressBar
+from PyQt6.QtWidgets import QApplication, QProgressBar, QTableWidgetItem
 
 from ..aria2 import Aria2Error
 from ..config import save_downloads

@@ -68,8 +68,9 @@ def main() -> int:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         force=True,
     )
-    app = QApplication([sys.argv[0]])
+    app = QApplication(["tux-dlm"])
     app.setApplicationName("tux-dlm")
+    app.setDesktopFileName("tux-dlm")
     app.setApplicationDisplayName("Tuxedo Download Manager")
     app.setOrganizationName("tux-dlm")
     app_icon = QIcon("/usr/share/icons/hicolor/scalable/apps/tux-dlm.svg")

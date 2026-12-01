@@ -423,7 +423,10 @@ class MainWindow(
         if mode == "dark":
             QApplication.instance().setStyleSheet("""
                 QWidget { background: #202124; color: #e8eaed; }
-                QTableWidget { background: #202124; alternate-background-color: #292a2d; gridline-color: #3c4043; }
+                QTableWidget { background: #202124; alternate-background-color: #292a2d; gridline-color: #3c4043; color: #e8eaed; selection-color: #ffffff; selection-background-color: #32aee6; }
+                QTableWidget::item { color: #e8eaed; }
+                QTableWidget::item:selected { color: #ffffff; background-color: #32aee6; }
+                QProgressBar { color: #e8eaed; }
                 QHeaderView::section { background: #292a2d; padding: 6px; border: 0; }
                 QToolBar { spacing: 6px; border: 0; padding: 5px; }
                 QLineEdit, QComboBox { background: #292a2d; border: 1px solid #5f6368; padding: 5px; }
@@ -434,7 +437,10 @@ class MainWindow(
         elif mode == "light":
             QApplication.instance().setStyleSheet("""
                 QWidget { background: #f6f7f8; color: #202124; }
-                QTableWidget { background: #ffffff; alternate-background-color: #f1f3f4; gridline-color: #dadce0; }
+                QTableWidget { background: #ffffff; alternate-background-color: #f1f3f4; gridline-color: #dadce0; color: #202124; selection-color: #ffffff; selection-background-color: #258ab8; }
+                QTableWidget::item { color: #202124; }
+                QTableWidget::item:selected { color: #ffffff; background-color: #258ab8; }
+                QProgressBar { color: #202124; }
                 QHeaderView::section { background: #eef0f2; padding: 6px; border: 0; }
                 QToolBar { spacing: 6px; border: 0; padding: 5px; }
                 QLineEdit, QComboBox { background: white; border: 1px solid #c4c7c5; padding: 5px; }

@@ -10,3 +10,4 @@ Categories=Network;FileTransfer;
 MimeType=x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;x-scheme-handler/magnet;
 Keywords=download;manager;aria2;torrent;media;
 StartupNotify=true
+StartupWMClass=tux-dlm

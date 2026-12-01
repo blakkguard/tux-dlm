@@ -1,5 +1,6 @@
 """Dialog for entering a direct download URL and destination."""
 
+from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (
     QDialog, QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QVBoxLayout,
@@ -8,6 +9,8 @@ from PyQt6.QtWidgets import (
 
 class AddDownloadDialog(QDialog):
     """Collect a direct download URL, optional filename, and folder."""
+
+    download_requested = pyqtSignal(str, str, str)
 
     def __init__(self, download_dir: str, url: str = "", filename: str = "", parent=None):
         super().__init__(parent)
@@ -28,15 +31,15 @@ class AddDownloadDialog(QDialog):
         form.addRow("Folder", folder_row)
         self.error = QLabel()
         self.error.setStyleSheet("color: #c01c28")
-        add = QPushButton("Download")
-        add.setDefault(True)
-        add.clicked.connect(self._accept_if_valid)
+        self.add_button = QPushButton("Download")
+        self.add_button.setDefault(True)
+        self.add_button.clicked.connect(self._accept_if_valid)
         cancel = QPushButton("Cancel")
         cancel.clicked.connect(self.reject)
         buttons = QHBoxLayout()
         buttons.addStretch(1)
         buttons.addWidget(cancel)
-        buttons.addWidget(add)
+        buttons.addWidget(self.add_button)
         layout = QVBoxLayout(self)
         layout.addLayout(form)
         layout.addWidget(self.error)
@@ -54,7 +57,20 @@ class AddDownloadDialog(QDialog):
         if not self.directory.text().strip():
             self.error.setText("Choose a download folder.")
             return
-        self.accept()
+        self.error.clear()
+        self.add_button.setEnabled(False)
+        self.add_button.setText("Adding…")
+        self.download_requested.emit(
+            self.url.text().strip(),
+            self.filename.text().strip(),
+            self.directory.text().strip(),
+        )
+
+    def show_submission_error(self, message: str) -> None:
+        """Show why submission failed and let the user retry in this dialog."""
+        self.error.setText(message)
+        self.add_button.setText("Download")
+        self.add_button.setEnabled(True)
 
     def values(self) -> tuple[str, str, str]:
         return self.url.text().strip(), self.filename.text().strip(), self.directory.text().strip()

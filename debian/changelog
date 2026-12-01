@@ -1,3 +1,30 @@
+tux-dlm (1.0.4) unstable; urgency=medium
+
+  * Use the shared URL filename helper when creating download records.
+
+ -- AJ <aj@example.invalid>  Tue, 01 Dec 2026 16:42:00 -0500
+
+tux-dlm (1.0.3) unstable; urgency=medium
+
+  * Show direct-download submission progress and failures in the URL dialog.
+  * Handle unexpected submission callback errors without leaving the dialog stuck.
+
+ -- AJ <aj@example.invalid>  Tue, 01 Dec 2026 16:35:00 -0500
+
+tux-dlm (1.0.2) unstable; urgency=medium
+
+  * Keep the Add Download dialog open until Aria2 accepts the transfer.
+  * Show submission errors in the dialog so failed handoffs are recoverable.
+
+ -- AJ <aj@example.invalid>  Tue, 01 Dec 2026 16:25:00 -0500
+
+tux-dlm (1.0.1) unstable; urgency=medium
+
+  * Fix the missing Qt table item import that prevented the app from launching.
+  * Keep download row text visible in light and dark themes.
+
+ -- AJ <aj@example.invalid>  Tue, 01 Dec 2026 16:20:00 -0500
+
 tux-dlm (1.0.0) unstable; urgency=medium
 
   * Mark the first stable release of Tuxedo Download Manager.
