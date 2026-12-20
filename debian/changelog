@@ -1,3 +1,11 @@
+tux-dlm (1.1.0) unstable; urgency=medium
+
+  * Add a preference to enable or disable completion notifications.
+  * Support drag selection of download rows, including Ctrl to add rows.
+  * Fix notification command imports.
+
+ -- AJ <aj@example.invalid>  Sat, 19 Dec 2026 20:37:09 -0500
+
 tux-dlm (1.0.4) unstable; urgency=medium
 
   * Use the shared URL filename helper when creating download records.

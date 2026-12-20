@@ -9,11 +9,11 @@ from pathlib import Path
 import uuid
 from typing import Any
 
-from PyQt6.QtCore import QEvent, QItemSelectionModel, Qt, QTimer, QUrl
+from PyQt6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QPoint, QRect, Qt, QTimer, QUrl
 from PyQt6.QtGui import QAction, QActionGroup, QDesktopServices, QIcon, QPalette
 from PyQt6.QtWidgets import (
     QApplication, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox,
-    QStyle, QSystemTrayIcon, QTableWidget, QToolBar,
+    QRubberBand, QStyle, QSystemTrayIcon, QTableWidget, QToolBar,
 )
 
 from . import __version__
@@ -35,8 +35,52 @@ class DownloadTable(QTableWidget):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._context_click_point = None
+        self._selection_origin = None
+        self._selection_base = set()
+        self._selecting = False
+        self._drag_point = None
+        self._rubber_band = QRubberBand(QRubberBand.Shape.Rectangle, self.viewport())
+        self._drag_scroll_timer = QTimer(self)
+        self._drag_scroll_timer.setInterval(50)
+        self._drag_scroll_timer.timeout.connect(self._scroll_drag_selection)
+        self.setVerticalScrollMode(QTableWidget.ScrollMode.ScrollPerPixel)
+
+    def _scroll_drag_selection(self) -> None:
+        if not self._selecting or self._drag_point is None:
+            return
+        y = self._drag_point.y()
+        height = self.viewport().height()
+        direction = -1 if y < 20 else 1 if y >= height - 20 else 0
+        if direction:
+            bar = self.verticalScrollBar()
+            bar.setValue(bar.value() + direction * max(1, self.rowHeight(0) // 3))
+            self._update_drag_selection(self._drag_point)
+
+    def _update_drag_selection(self, point: QPoint) -> None:
+        origin = self._selection_origin
+        if origin is None:
+            return
+        scroll = self.verticalScrollBar().value()
+        start_y = origin.y() - scroll
+        band = QRect(QPoint(0, start_y), QPoint(self.viewport().width() - 1, point.y())).normalized()
+        self._rubber_band.setGeometry(band.intersected(self.viewport().rect()))
+        selection = QItemSelection()
+        rows = set(self._selection_base)
+        for row in range(self.rowCount()):
+            top = self.rowViewportPosition(row)
+            if not self.isRowHidden(row) and top <= band.bottom() and top + self.rowHeight(row) > band.top():
+                rows.add(row)
+        for row in rows:
+            selection.select(self.model().index(row, 0), self.model().index(row, self.columnCount() - 1))
+        self.selectionModel().select(selection, QItemSelectionModel.SelectionFlag.ClearAndSelect | QItemSelectionModel.SelectionFlag.Rows)
 
     def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            point = event.position().toPoint()
+            self._selection_origin = QPoint(point.x(), point.y() + self.verticalScrollBar().value())
+            additive = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
+            self._selection_base = {index.row() for index in self.selectionModel().selectedRows()} if additive else set()
+            self._selecting = False
         if event.button() == Qt.MouseButton.RightButton:
             point = event.position().toPoint()
             index = self.indexAt(point)
@@ -51,7 +95,31 @@ class DownloadTable(QTableWidget):
                 return
         super().mousePressEvent(event)
 
+    def mouseMoveEvent(self, event) -> None:
+        if self._selection_origin is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            point = event.position().toPoint()
+            origin = self._selection_origin - QPoint(0, self.verticalScrollBar().value())
+            if self._selecting or (point - origin).manhattanLength() >= QApplication.startDragDistance():
+                self._selecting = True
+                self._drag_point = point
+                if not self._drag_scroll_timer.isActive():
+                    self._drag_scroll_timer.start()
+                self._rubber_band.show()
+                self._update_drag_selection(point)
+                event.accept()
+                return
+        super().mouseMoveEvent(event)
+
     def mouseReleaseEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._selection_origin = None
+            if self._selecting:
+                self._selecting = False
+                self._drag_scroll_timer.stop()
+                self._drag_point = None
+                self._rubber_band.hide()
+                event.accept()
+                return
         if event.button() == Qt.MouseButton.RightButton and self._context_click_point is not None:
             point = self._context_click_point
             self._context_click_point = None
@@ -225,6 +293,11 @@ class MainWindow(
         self.confirm_action.setChecked(bool(self.settings.get("confirm_browser_downloads", True)))
         self.confirm_action.toggled.connect(self._set_confirm_browser_downloads)
         preferences.addAction(self.confirm_action)
+        self.notifications_action = QAction("Notify when downloads finish", self)
+        self.notifications_action.setCheckable(True)
+        self.notifications_action.setChecked(bool(self.settings.get("completion_notifications", True)))
+        self.notifications_action.toggled.connect(self._set_completion_notifications)
+        preferences.addAction(self.notifications_action)
         self.close_to_tray_action = QAction("Closing minimizes to tray", self)
         self.close_to_tray_action.setCheckable(True)
         self.close_to_tray_action.setChecked(bool(self.settings.get("close_to_tray", False)))
@@ -458,6 +531,10 @@ class MainWindow(
 
     def _set_confirm_browser_downloads(self, enabled: bool) -> None:
         self.settings["confirm_browser_downloads"] = enabled
+        save_settings(self.settings)
+
+    def _set_completion_notifications(self, enabled: bool) -> None:
+        self.settings["completion_notifications"] = enabled
         save_settings(self.settings)
 
     def _start_polling(self) -> None:

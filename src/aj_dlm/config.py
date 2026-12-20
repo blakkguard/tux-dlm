@@ -20,6 +20,7 @@ ACTIVE_TAB_FILE = DATA_DIR / "active-tab.json"
 DEFAULT_SETTINGS: dict[str, Any] = {
     "theme": "system",
     "confirm_browser_downloads": True,
+    "completion_notifications": True,
     "close_to_tray": False,
     "download_directory": str(Path.home() / "Downloads"),
     "aria2_port": 16800,

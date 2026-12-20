@@ -12,11 +12,18 @@ Tuxedo Download Manager (`tux-dlm`) is a Linux download manager built with PyQt6
 - Download media with `yt-dlp`; `ffmpeg` remuxes video to Matroska and extracts audio to MP3.
 - Capture Firefox downloads automatically, use right-click actions, and launch the app when needed.
 - Follow the system color scheme or choose light or dark mode.
-- Minimize to the system tray and receive completion notifications.
+- Minimize to the system tray and receive completion notifications. Toggle them in **Preferences → Notify when downloads finish**.
+- Drag across the download list to select multiple rows. Hold Ctrl while dragging to add to the selection.
 
 ## Install on Debian or Ubuntu
 
 Install the `.deb` package. It declares the required runtime dependencies, including Python 3, PyQt6, Aria2, `yt-dlp`, Node.js, `ffmpeg`, and desktop notification tools.
+
+From this checkout, install the included package with:
+
+```sh
+sudo apt install ./tux-dlm_1.1.0_all.deb
+```
 
 To build a package from this checkout, install `debhelper` and `dpkg-dev`, then run:
 

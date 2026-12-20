@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
+import subprocess
 import time
 from typing import Any
 
@@ -415,6 +417,8 @@ class DownloadStatusMixin:
             save_downloads(self.downloads)
 
     def _notify_completed(self, record: dict[str, Any]) -> None:
+        if not self.settings.get("completion_notifications", True):
+            return
         filename = str(record.get("filename") or "Download")
         notifier = shutil.which("notify-send")
         if notifier:
@@ -459,6 +463,7 @@ class DownloadStatusMixin:
                 self.table.setItem(r, column, item)
 
             progress_bar = QProgressBar(self.table)
+            progress_bar.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
             progress_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
             progress_bar.setTextVisible(True)
             progress_bar.setRange(0, 100)
