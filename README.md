@@ -15,29 +15,21 @@ Tuxedo Download Manager (`tux-dlm`) is a Linux download manager built with PyQt6
 - Minimize to the system tray and receive completion notifications. Toggle them in **Preferences → Notify when downloads finish**.
 - Drag across the download list to select multiple rows. Hold Ctrl while dragging to add to the selection.
 
-## Install on Debian or Ubuntu
+## Run from source
 
-Install the `.deb` package. It declares the required runtime dependencies, including Python 3, PyQt6, Aria2, `yt-dlp`, Node.js, `ffmpeg`, and desktop notification tools.
-
-From this checkout, install the included package with:
+Install Python 3, PyQt6, Aria2, yt-dlp (2025.11.12 or later), Node.js, and FFmpeg for your system. Install `notify-send` for desktop notifications. Run the app from the repository root:
 
 ```sh
-sudo apt install ./tux-dlm_1.1.0_all.deb
+PYTHONPATH=src python3 -m aj_dlm
 ```
 
-To build a package from this checkout, install `debhelper` and `dpkg-dev`, then run:
+The Python module is named `aj_dlm`.
 
-```sh
-dpkg-buildpackage -us -uc -b
-```
+## Native package
 
-The package is written to the parent directory. Install it with:
+For systems that support `.deb` packages, install [the package in this checkout](tux-dlm_1.1.0_all.deb) with your package manager. It declares the runtime dependencies, adds the **Tuxedo Download Manager** menu entry, installs the `tux-dlm` command, and registers `magnet:` links.
 
-```sh
-sudo apt install ../tux-dlm_<version>_all.deb
-```
-
-Replace `<version>` with the version in the package filename. The installed command and application menu entry are both named `tux-dlm` and **Tuxedo Download Manager**, respectively. The package also registers `magnet:` links.
+To rebuild the package, install `dpkg-dev` and the build dependencies in [`debian/control`](debian/control), then run `dpkg-buildpackage -us -uc -b` from the repository root. The package is written to the parent directory.
 
 ## Firefox connector
 
@@ -58,16 +50,6 @@ The script requires `zip` and writes the XPI to `dist/`. For temporary developme
 ## Preferences and logs
 
 Settings and download state are stored in the XDG configuration and data directories under `tux-dlm`. Logs are stored at `~/.local/share/tux-dlm/tux-dlm.log` and `~/.local/share/tux-dlm/aria2.log` by default. The application’s **Help → Logs** command opens the application log.
-
-## Development
-
-Run the application from the checkout with:
-
-```sh
-PYTHONPATH=src python3 -m aj_dlm
-```
-
-The Python package keeps the historical `aj_dlm` import name; the installed application and Debian package use `tux-dlm`.
 
 ## License
 
